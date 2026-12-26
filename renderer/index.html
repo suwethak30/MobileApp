@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duevia — Government Service Deadline Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast notifications -->
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <!-- Modal host -->
+  <div id="modalRoot" class="modal-root hidden" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       LOGIN / REGISTRATION
+       ============================================================ -->
+  <section id="authView" class="auth hidden" aria-label="Sign in to Duevia">
+    <div class="auth-brand">
+      <div class="brand-row">
+        <img src="assets/logo.svg" alt="Duevia logo">
+        <span>Duevia</span>
+      </div>
+      <h1>Every government deadline, <em>clearly tracked.</em></h1>
+      <p>Duevia keeps your applications, renewals, and official procedures in one organized workspace, so nothing slips past its due date.</p>
+      <ul class="auth-points">
+        <li>
+          <span class="tick"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          Track deadlines across departments and categories
+        </li>
+        <li>
+          <span class="tick"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          See remaining days, overdue items, and progress at a glance
+        </li>
+        <li>
+          <span class="tick"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          Search, filter, and sort every record in seconds
+        </li>
+        <li>
+          <span class="tick"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          Reminders for approaching and overdue deadlines
+        </li>
+      </ul>
+      <div class="auth-foot">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Local-first desktop app &middot; Your data stays on this laptop
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <img src="assets/logo.svg" alt="">
+          <span>Duevia</span>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-tab="register">Create account</button>
+        </div>
+
+        <form id="loginForm" class="form-stack" novalidate>
+          <h2>Welcome back</h2>
+          <p class="form-lead">Sign in to view and manage your deadlines.</p>
+          <p class="form-error hidden" role="alert"></p>
+
+          <label class="field">
+            <span>Email address</span>
+            <input class="input" id="loginEmail" data-field="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120">
+            <p class="field-error" data-error-for="email"></p>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input class="input" id="loginPassword" data-field="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="200">
+            <p class="field-error" data-error-for="password"></p>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Sign in</button>
+
+          <div class="auth-divider">or</div>
+          <button type="button" class="btn btn-ghost btn-block" id="useDemoBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Use demo account
+          </button>
+          <p class="hint">Demo sign-in: demo@duevia.app &middot; Duevia@123</p>
+        </form>
+
+        <form id="registerForm" class="form-stack hidden" novalidate>
+          <h2>Create your account</h2>
+          <p class="form-lead">Start tracking government deadlines in one place.</p>
+          <p class="form-error hidden" role="alert"></p>
+
+          <label class="field">
+            <span>Full name</span>
+            <input class="input" id="registerName" data-field="name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" maxlength="60">
+            <p class="field-error" data-error-for="name"></p>
+          </label>
+
+          <label class="field">
+            <span>Email address</span>
+            <input class="input" id="registerEmail" data-field="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120">
+            <p class="field-error" data-error-for="email"></p>
+          </label>
+
+          <label class="field">
+            <span>Password <small>8+ characters, letter and number</small></span>
+            <input class="input" id="registerPassword" data-field="password" type="password" autocomplete="new-password" placeholder="Create a password" maxlength="200">
+            <p class="field-error" data-error-for="password"></p>
+          </label>
+
+          <label class="field">
+            <span>Confirm password</span>
+            <input class="input" id="registerConfirm" data-field="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" maxlength="200">
+            <p class="field-error" data-error-for="confirmPassword"></p>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block" id="registerSubmit">Create account</button>
+          <p class="hint">Accounts and records are stored only on this laptop.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APPLICATION SHELL
+       ============================================================ -->
+  <div id="appView" class="shell hidden">
+    <aside class="sidebar" aria-label="Primary">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="">
+        <div class="brand-text">
+          <strong>Duevia</strong>
+          <span>Deadline tracker</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <div class="nav-label-group">Workspace</div>
+        <button type="button" class="nav-item active" data-view="dashboard" title="Dashboard">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="deadlines" title="All deadlines">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="nav-label">Deadlines</span>
+          <span class="nav-count" id="navCountDeadlines" title="Total deadlines">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="reminders" title="Reminders">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="nav-label">Reminders</span>
+          <span class="nav-badge warn" id="navBadgeReminders" title="Approaching and overdue"></span>
+        </button>
+
+        <div class="nav-label-group">Account</div>
+        <button type="button" class="nav-item" data-view="profile" title="Profile and settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profile &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar" id="sidebarAvatar" aria-hidden="true">?</div>
+          <div class="user-meta">
+            <strong id="sidebarName">—</strong>
+            <span id="sidebarEmail">—</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" id="logoutBtn" title="Log out">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="btn-label">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="topbarDate"></p>
+          <h1 id="topbarTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="topbarAddBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="btn-label">New deadline</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="dashboardView" class="view" aria-label="Dashboard"></section>
+        <section id="deadlinesView" class="view hidden" aria-label="All deadlines"></section>
+        <section id="remindersView" class="view hidden" aria-label="Reminders"></section>
+        <section id="profileView" class="view hidden" aria-label="Profile and settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts (classic scripts, loaded in dependency order) -->
+  <script src="../shared/domain.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/deadlines.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "duevia",
+  "productName": "Duevia",
+  "version": "1.0.0",
+  "description": "Duevia - a government service deadline tracker for your laptop.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/test-core.js",
+    "smoke": "electron . --smoke-test",
+    "ui-test": "electron scripts/ui-test.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}
